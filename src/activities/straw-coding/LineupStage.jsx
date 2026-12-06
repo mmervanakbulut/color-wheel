@@ -10,16 +10,14 @@ function MiniColorWheel({ angle, isSpinning, onSpin }) {
       title="Sıradaki rengi belirlemek için çarkı çevir!"
     >
       <div className="wheel-pointer" style={{ borderLeftWidth: 12, borderRightWidth: 12, borderTopWidth: 22 }} />
-      <svg
-        viewBox="0 0 200 200"
-        className="w-40 h-40 sm:w-48 sm:h-48 drop-shadow-lg"
-        style={{ transform: `rotate(${angle}deg)` }}
-      >
-        {/* 4 eşit 90 derecelik dilim: 0=Kırmızı(üst-sağ), 1=Yeşil(alt-sağ), 2=Mavi(alt-sol), 3=Sarı(üst-sol) */}
-        <path d="M100 100 L100 8 A92 92 0 0 1 192 100 Z" fill={STRAW_COLORS[0].hex} stroke="#FFFFFF" strokeWidth="4" />
-        <path d="M100 100 L192 100 A92 92 0 0 1 100 192 Z" fill={STRAW_COLORS[1].hex} stroke="#FFFFFF" strokeWidth="4" />
-        <path d="M100 100 L100 192 A92 92 0 0 1 8 100 Z" fill={STRAW_COLORS[2].hex} stroke="#FFFFFF" strokeWidth="4" />
-        <path d="M100 100 L8 100 A92 92 0 0 1 100 8 Z" fill={STRAW_COLORS[3].hex} stroke="#FFFFFF" strokeWidth="4" />
+      <svg viewBox="0 0 200 200" className="w-40 h-40 sm:w-48 sm:h-48 drop-shadow-lg block">
+        {/* Yalnızca iç dilim grubunu döndürerek SVG dış kutusunun genişleyip daralmasını önler */}
+        <g transform={`rotate(${angle} 100 100)`}>
+          <path d="M100 100 L100 8 A92 92 0 0 1 192 100 Z" fill={STRAW_COLORS[0].hex} stroke="#FFFFFF" strokeWidth="4" />
+          <path d="M100 100 L192 100 A92 92 0 0 1 100 192 Z" fill={STRAW_COLORS[1].hex} stroke="#FFFFFF" strokeWidth="4" />
+          <path d="M100 100 L100 192 A92 92 0 0 1 8 100 Z" fill={STRAW_COLORS[2].hex} stroke="#FFFFFF" strokeWidth="4" />
+          <path d="M100 100 L8 100 A92 92 0 0 1 100 8 Z" fill={STRAW_COLORS[3].hex} stroke="#FFFFFF" strokeWidth="4" />
+        </g>
         <circle cx="100" cy="100" r="92" fill="none" stroke="#1E293B" strokeWidth="6" />
         <circle cx="100" cy="100" r="22" fill="#FFFFFF" stroke="#1E293B" strokeWidth="4" />
         <text x="100" y="106" textAnchor="middle" fontSize="18">🎡</text>
@@ -100,7 +98,7 @@ export default function LineupStage({
       {lineupStepMode && (
         <div className="flex items-center justify-center gap-5">
           <MiniColorWheel angle={wheelAngle} isSpinning={isSpinning} onSpin={onSpinWheel} />
-          <div className="max-w-xs text-left flex flex-col gap-1">
+          <div className="w-64 sm:w-72 shrink-0 text-left flex flex-col gap-1">
             <span className="font-black text-slate-800 text-lg">
               {isComplete
                 ? '✅ Tüm sıra tamamlandı!'

@@ -160,7 +160,7 @@ export default function StrawCodingActivity({ onBackToHome }) {
         }}
       />
 
-      <main className="flex-1 min-h-0 flex items-center justify-center bg-white rounded-3xl border-2 border-slate-300 shadow-md p-4 md:p-5 relative overflow-y-auto">
+      <main className="flex-1 min-h-0 flex items-center justify-center bg-white rounded-3xl border-2 border-slate-300 shadow-md p-4 md:p-5 relative overflow-y-auto overflow-x-hidden">
         {mode === 'lineup' && (
           <LineupStage
             lineup={lineup} revealedCount={revealedCount} lineupCount={lineupCount}
