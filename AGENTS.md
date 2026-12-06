@@ -61,6 +61,8 @@ Bu dosya, yapay zeka asistanlarının (Antigravity vb.) projede değişiklik yap
 | **Lego: Renk çarkı (Canvas) çizimi ve dönüş animasyonu** | `src/activities/lego-colors/engine/wheel.js` |
 | **Lego: Buton tıklamaları ve senkronizasyon** | `src/activities/lego-colors/engine/app.js` |
 | **Lego: Etkinliğe özel stiller** | `src/activities/lego-colors/styles/{layout,components}.css` |
+| **Renk & Pipet Kodlama (`straw-coding`) ana kabuğu ve üst bar** | `src/activities/straw-coding/{StrawCodingActivity,StrawTopBar}.jsx` |
+| **Renk & Pipet: 4 renk, Kaldır konuları, Pipet/Renk SVG & Sol-Sağ El ve sahneler** | `src/activities/straw-coding/{config.js,StrawVisuals.jsx,LineupStage.jsx,StrawPatternStage.jsx,RaiseStage.jsx}` ve `strawCoding.css` |
 | **Rota ve Algoritma (`route-game`) ana kabuğu** | `src/activities/route-game/RouteGameActivity.jsx` |
 | **Rota: Temalar (Kedi/Arı/Robot/Uzay), 5×5 & 8×8 haritalar, BFS üretici** | `src/activities/route-game/config.js` |
 | **Rota: Üst bar, harita tahtası, D-Pad & kod sırası kontrolleri** | `src/activities/route-game/{RouteTopBar,RouteBoard,RouteControls}.jsx` ve `routeGame.css` |

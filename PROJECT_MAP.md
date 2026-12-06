@@ -20,18 +20,19 @@
 
 ### `src/data/activities.js`
 - **`ACTIVITIES`**: Ana ekranda gösterilen uygulamaların listesi (`{ id, title, subtitle, icon, accentBg, cardBg, borderColor, component }`).
-  - Mevcut Etkinlikler:
+  - Mevcut Etkinlikler (Basitten Karmaşığa Sıralı — 12 Etkinlik):
     1. `lego-colors` (`LegoColorsActivity`) — Parmak Lego • Kule • Eşleştirme
-    2. `emotion-dice` (`EmotionDiceActivity`) — 3D Zar • Çark • İfade Taklidi
-    3. `route-game` (`RouteGameActivity`) — 8×8 & 5×5 Harita • Tek Adım • Algoritma
-    4. `train-pattern` (`TrainPatternActivity`) — Kolay & Usta • Şekil, Meyve, Hayvan
-    5. `directions-world` (`DirectionsWorldActivity`) — Sağ • Sol • Yukarı • Aşağı • Çark
-    6. `pixel-coding` (`PixelCodingActivity`) — Desen Kopyala • Kodla Boya • 4×4 & 5×5
-    7. `step-sequence` (`StepSequenceActivity`) — Önce Hangisi? • 3 ve 4 Adımlı Algoritma
-    8. `symbol-cipher` (`SymbolCipherActivity`) — Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli
-    9. `if-then-coding` (`IfThenCodingActivity`) — Kuralı Oku • Karar Ver • 2 ve 3 Koşullu
-    10. `loop-coding` (`LoopCodingActivity`) — 5×5 & 6×6 Harita • Döngü Blokları • Grup Döngüsü
-    11. `debug-coding` (`DebugCodingActivity`) — Bozuk Kodu Bul • Eksik veya Yanlış Adımı Düzelt
+    2. `straw-coding` (`StrawCodingActivity`) — Sol–Sağ Sıralama • Örüntü • Kaldır/Karar Ver
+    3. `emotion-dice` (`EmotionDiceActivity`) — 3D Zar • Çark • İfade Taklidi
+    4. `directions-world` (`DirectionsWorldActivity`) — Sağ • Sol • Yukarı • Aşağı • Çark
+    5. `train-pattern` (`TrainPatternActivity`) — Kolay & Usta • Şekil, Meyve, Hayvan
+    6. `step-sequence` (`StepSequenceActivity`) — Önce Hangisi? • 3 ve 4 Adımlı Algoritma
+    7. `if-then-coding` (`IfThenCodingActivity`) — Kuralı Oku • Karar Ver • 2 ve 3 Koşullu
+    8. `pixel-coding` (`PixelCodingActivity`) — Desen Kopyala • Kodla Boya • 4×4 & 5×5
+    9. `symbol-cipher` (`SymbolCipherActivity`) — Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli
+    10. `route-game` (`RouteGameActivity`) — Tek Adım • 💎 Elmaslı Algoritma • 5×5 & 8×8
+    11. `loop-coding` (`LoopCodingActivity`) — 5×5 & 6×6 Harita • Döngü Gruplama
+    12. `debug-coding` (`DebugCodingActivity`) — Bozuk Kodu Bul • Eksik veya Yanlış Adımı Düzelt
 
 ### `src/components/HomeGrid.jsx`
 - **`HomeGrid({ onSelectActivity })`**: Uygulamaları büyük ikon ve isimleriyle GridView olarak gösterir; sağ üstte `⛶ Tam Ekran` (`toggleFullscreen`) butonu bulunur.
@@ -150,3 +151,15 @@ Tek Sorumluluk (SRP) ve maksimum 250 satır kuralına uygun olarak 5 modüle ayr
 - **`DebugBoard.jsx`**: `5×5` ve `6×6` harita tahtası, karakter, hedef, engel ve çarpışma animasyonu.
 - **`DebugControls.jsx`**: Tıklanıp düzenlenebilen yönerge adımları (`1. ➡️, 2. ❓, 3. ⬇️`), `➕ Adım Ekle`, `🗑️ Seçiliyi Sil`, `🔄 İlk Hali`, yön düzeltme butonları ve `▶️ YÖNERGEYİ DENE`.
 - **`DebugCodingActivity.jsx`** & **`debugCoding.css`**: Adım adım yönerge test motoru; çarpışma veya hata anında hatalı adımı (`🐞`) otomatik kırmızı işaretleyip seçili hale getirme ve kutlama modalı.
+
+---
+
+## 14. Etkinlik 12: Renk & Pipet Kodlama (`src/activities/straw-coding/`)
+
+- **`config.js`**: `STRAW_COLORS` (`red`, `green`, `blue`, `yellow`), `RAISE_TOPICS` (5 anasınıfı ikili karar konusu: Uçar/Uçamaz, Suda/Karada, Yenir/Yenmez, Sıcak/Soğuk, Gündüz/Gece), `createRandomLineup`, `createStrawPattern`, `pickNextRaiseItem`.
+- **`StrawVisuals.jsx`**: `MaterialToken` (`🥤 Pipet` dikey çizgili SVG veya `🎨 Renk` sade kart) ve `HandGuide` (`SOL EL` / `SAĞ EL` yön kılavuzları).
+- **`StrawTopBar.jsx`**: Modlar (`✋ Masada Sırala | 🔁 Örüntü | 🙋 Kaldır`), görünüm seçici (`🥤 Pipet | 🎨 Renk`), adet (`3..6`) ve örüntü kuralı seçimi.
+- **`LineupStage.jsx`**: Sol El ➔ Sağ El masa sıralama sahnesi (`⚡ Anında` veya `🎡 Çarklı Sıra`).
+- **`StrawPatternStage.jsx`**: Sol El ➔ Sağ El örüntü tamamlama (`AB-AB`, `AA-BB`, `ABC`) sahnesi.
+- **`RaiseStage.jsx`**: İkili kural kartları (renkleri özelleştirilebilir), dev görsel kartı ve cevap açma.
+- **`StrawCodingActivity.jsx`** & **`strawCoding.css`**: 3 modun yönetimi, çark animasyonu ve kutlama modalı.

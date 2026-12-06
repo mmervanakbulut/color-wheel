@@ -1,19 +1,21 @@
 import { lazy } from 'react';
 
 const LegoColorsActivity = lazy(() => import('../activities/lego-colors/LegoColorsActivity'));
+const StrawCodingActivity = lazy(() => import('../activities/straw-coding/StrawCodingActivity'));
 const EmotionDiceActivity = lazy(() => import('../activities/emotion-dice/EmotionDiceActivity'));
-const RouteGameActivity = lazy(() => import('../activities/route-game/RouteGameActivity'));
-const TrainPatternActivity = lazy(() => import('../activities/train-pattern/TrainPatternActivity'));
 const DirectionsWorldActivity = lazy(() => import('../activities/directions-world/DirectionsWorldActivity'));
-const PixelCodingActivity = lazy(() => import('../activities/pixel-coding/PixelCodingActivity'));
+const TrainPatternActivity = lazy(() => import('../activities/train-pattern/TrainPatternActivity'));
 const StepSequenceActivity = lazy(() => import('../activities/step-sequence/StepSequenceActivity'));
-const SymbolCipherActivity = lazy(() => import('../activities/symbol-cipher/SymbolCipherActivity'));
 const IfThenCodingActivity = lazy(() => import('../activities/if-then-coding/IfThenCodingActivity'));
+const PixelCodingActivity = lazy(() => import('../activities/pixel-coding/PixelCodingActivity'));
+const SymbolCipherActivity = lazy(() => import('../activities/symbol-cipher/SymbolCipherActivity'));
+const RouteGameActivity = lazy(() => import('../activities/route-game/RouteGameActivity'));
 const LoopCodingActivity = lazy(() => import('../activities/loop-coding/LoopCodingActivity'));
 const DebugCodingActivity = lazy(() => import('../activities/debug-coding/DebugCodingActivity'));
 
 /**
  * Tüm etkileşimli uygulamaların merkezi listesi (GridView).
+ * Pedagojik sıraya göre basitten (Anasınıfı) karmaşığa (2.-3. Sınıf kodlama) doğru dizilmiştir.
  * React.lazy ile her etkinlik yalnızca açıldığında belleğe yüklenir.
  */
 export const ACTIVITIES = [
@@ -28,6 +30,16 @@ export const ACTIVITIES = [
     component: LegoColorsActivity,
   },
   {
+    id: 'straw-coding',
+    title: 'Renk & Pipet Kodlama',
+    subtitle: 'Sol–Sağ Sıralama • Örüntü • Kaldır/Karar Ver',
+    icon: '🥤',
+    accentBg: 'from-red-500 via-yellow-400 to-emerald-500',
+    cardBg: 'bg-gradient-to-br from-rose-50 via-white to-emerald-50',
+    borderColor: 'border-rose-300 hover:border-emerald-500',
+    component: StrawCodingActivity,
+  },
+  {
     id: 'emotion-dice',
     title: 'Duygu Zarı & Çarkı',
     subtitle: '3D Zar • Çark • İfade Taklidi',
@@ -36,26 +48,6 @@ export const ACTIVITIES = [
     cardBg: 'bg-gradient-to-br from-purple-50 via-white to-amber-50',
     borderColor: 'border-purple-300 hover:border-pink-500',
     component: EmotionDiceActivity,
-  },
-  {
-    id: 'route-game',
-    title: 'Rota ve Algoritma',
-    subtitle: '5×5 & 8×8 Harita • 💎 Elmas Toplama • Rota Kodlama',
-    icon: '🧭',
-    accentBg: 'from-emerald-400 via-sky-500 to-blue-600',
-    cardBg: 'bg-gradient-to-br from-emerald-50 via-white to-sky-50',
-    borderColor: 'border-emerald-300 hover:border-sky-500',
-    component: RouteGameActivity,
-  },
-  {
-    id: 'train-pattern',
-    title: 'Tren Vagonu Örüntü',
-    subtitle: 'Kolay & Usta • Şekil, Meyve, Hayvan',
-    icon: '🚂',
-    accentBg: 'from-rose-400 via-amber-400 to-emerald-500',
-    cardBg: 'bg-gradient-to-br from-rose-50 via-white to-amber-50',
-    borderColor: 'border-rose-300 hover:border-amber-500',
-    component: TrainPatternActivity,
   },
   {
     id: 'directions-world',
@@ -68,14 +60,14 @@ export const ACTIVITIES = [
     component: DirectionsWorldActivity,
   },
   {
-    id: 'pixel-coding',
-    title: 'Piksel Kodlama',
-    subtitle: 'Desen Kopyala • Kodla Boya • 4×4 & 5×5',
-    icon: '🎨',
-    accentBg: 'from-pink-500 via-amber-400 to-cyan-500',
-    cardBg: 'bg-gradient-to-br from-pink-50 via-white to-cyan-50',
-    borderColor: 'border-pink-300 hover:border-cyan-500',
-    component: PixelCodingActivity,
+    id: 'train-pattern',
+    title: 'Tren Vagonu Örüntü',
+    subtitle: 'Kolay & Usta • Şekil, Meyve, Hayvan',
+    icon: '🚂',
+    accentBg: 'from-rose-400 via-amber-400 to-emerald-500',
+    cardBg: 'bg-gradient-to-br from-rose-50 via-white to-amber-50',
+    borderColor: 'border-rose-300 hover:border-amber-500',
+    component: TrainPatternActivity,
   },
   {
     id: 'step-sequence',
@@ -88,16 +80,6 @@ export const ACTIVITIES = [
     component: StepSequenceActivity,
   },
   {
-    id: 'symbol-cipher',
-    title: 'Sembol Şifre Çözücü',
-    subtitle: 'Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli',
-    icon: '🔓',
-    accentBg: 'from-indigo-500 via-purple-500 to-pink-500',
-    cardBg: 'bg-gradient-to-br from-indigo-50 via-white to-pink-50',
-    borderColor: 'border-indigo-300 hover:border-purple-500',
-    component: SymbolCipherActivity,
-  },
-  {
     id: 'if-then-coding',
     title: 'Eğer – İse Koşul Oyunu',
     subtitle: 'Kuralı Oku • Karar Ver • 2 ve 3 Koşullu',
@@ -108,9 +90,39 @@ export const ACTIVITIES = [
     component: IfThenCodingActivity,
   },
   {
+    id: 'pixel-coding',
+    title: 'Piksel Kodlama',
+    subtitle: 'Desen Kopyala • Kodla Boya • 4×4 & 5×5',
+    icon: '🎨',
+    accentBg: 'from-pink-500 via-amber-400 to-cyan-500',
+    cardBg: 'bg-gradient-to-br from-pink-50 via-white to-cyan-50',
+    borderColor: 'border-pink-300 hover:border-cyan-500',
+    component: PixelCodingActivity,
+  },
+  {
+    id: 'symbol-cipher',
+    title: 'Sembol Şifre Çözücü',
+    subtitle: 'Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli',
+    icon: '🔓',
+    accentBg: 'from-indigo-500 via-purple-500 to-pink-500',
+    cardBg: 'bg-gradient-to-br from-indigo-50 via-white to-pink-50',
+    borderColor: 'border-indigo-300 hover:border-purple-500',
+    component: SymbolCipherActivity,
+  },
+  {
+    id: 'route-game',
+    title: 'Rota ve Algoritma',
+    subtitle: 'Tek Adım • 💎 Elmaslı Algoritma • 5×5 & 8×8',
+    icon: '🧭',
+    accentBg: 'from-emerald-400 via-sky-500 to-blue-600',
+    cardBg: 'bg-gradient-to-br from-emerald-50 via-white to-sky-50',
+    borderColor: 'border-emerald-300 hover:border-sky-500',
+    component: RouteGameActivity,
+  },
+  {
     id: 'loop-coding',
     title: 'Döngü Atölyesi',
-    subtitle: '5×5 & 6×6 Harita • Döngü Blokları (3× ➡️) • Grup Döngüsü',
+    subtitle: '5×5 & 6×6 Harita • Döngü Gruplama (3× [➡️ ⬇️])',
     icon: '🔁',
     accentBg: 'from-violet-500 via-indigo-500 to-amber-400',
     cardBg: 'bg-gradient-to-br from-violet-50 via-white to-amber-50',
