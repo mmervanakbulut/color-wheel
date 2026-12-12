@@ -17,7 +17,7 @@ Akıllı tahta ve sınıf içi kullanım için tasarlanmış, **GridView (Izgara
   1. **🥤 Pipet / 🎨 Renk Görünüm Seçici:** 4 temel renkte (*Kırmızı, Yeşil, Mavi, Sarı*) gerçekçi pipet veya kağıt/kapak/ponpon için sade renk kartı görünümü.
   2. **✋ Masada Sırala (`Sol El ➔ Sağ El`):** Solda Sol El, sağda Sağ El rehberiyle `3–6` adet rengi anında veya `🎡 Çarklı` olarak masada soldan sağa dizme.
   3. **🔁 Örüntü:** Sol El ➔ Sağ El düzeninde `AB-AB`, `AA-BB`, `ABC` renk örüntülerini masada kurup tamamlama.
-  4. **🙋 Kaldır (İkili Karar):** *Uçar mı/Uçamaz mı, Suda mı/Karada mı, Yenir mi/Yenmez mi, Sıcak mı/Soğuk mu, Gündüz mü/Gece mi?* konularında sınıfça doğru rengi havaya kaldırma ve cevabı açma.
+  4. **🙋 Kaldır (İkili Karar):** *Uçar mı/Uçamaz mı, Suda mı/Karada mı, Yenir mi/Yenmez mi, Sıcak mı/Soğuk mu, Gündüz mü/Gece mi?* konularında her konu için **20 tekrarsız sıralı soru (toplam 100 görsel)** ile sınıfça doğru rengi havaya kaldırma ve cevabı açma.
 - **😄 2. Etkinlik — Duygu Zarı & Çarkı (`emotion-dice`):**
   1. **🎲 3D Zar Modu:** 6 yüzünde 6 farklı duygu ifadesi (*Mutlu, Üzgün, Sinirli, Şaşırmış, Endişeli, Bu İş Oldu!*) bulunan 3 boyutlu küp zar. **Tek Zar** veya **Çift Zar (1 Kız + 1 Erkek birlikte 2'li taklit)** seçeneği.
   2. **🎡 Duygu Çarkı Modu:** Dilimlerinde duygu görselleri bulunan çark ve yanında dev taklit kartı.

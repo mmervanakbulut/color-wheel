@@ -156,7 +156,7 @@ Tek Sorumluluk (SRP) ve maksimum 250 satır kuralına uygun olarak 5 modüle ayr
 
 ## 14. Etkinlik 12: Renk & Pipet Kodlama (`src/activities/straw-coding/`)
 
-- **`config.js`**: `STRAW_COLORS` (`red`, `green`, `blue`, `yellow`), `RAISE_TOPICS` (5 anasınıfı ikili karar konusu: Uçar/Uçamaz, Suda/Karada, Yenir/Yenmez, Sıcak/Soğuk, Gündüz/Gece), `createRandomLineup`, `createStrawPattern`, `pickNextRaiseItem`.
+- **`config.js`** & **`raiseTopics.js`**: `STRAW_COLORS` (`red`, `green`, `blue`, `yellow`), `RAISE_TOPICS` (5 anasınıfı ikili karar konusu × 20 tekrarsız soru = 100 görsel), `createRandomLineup`, `createStrawPattern`.
 - **`StrawVisuals.jsx`**: `MaterialToken` (`🥤 Pipet` dikey çizgili SVG veya `🎨 Renk` sade kart) ve `HandGuide` (`SOL EL` / `SAĞ EL` yön kılavuzları).
 - **`StrawTopBar.jsx`**: Modlar (`✋ Masada Sırala | 🔁 Örüntü | 🙋 Kaldır`), görünüm seçici (`🥤 Pipet | 🎨 Renk`), adet (`3..6`) ve örüntü kuralı seçimi.
 - **`LineupStage.jsx`**: Sol El ➔ Sağ El masa sıralama sahnesi (`⚡ Anında` veya `🎡 Çarklı Sıra`).

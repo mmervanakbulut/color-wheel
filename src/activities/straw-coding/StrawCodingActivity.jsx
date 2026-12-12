@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { playClick, playTick, playLockIn, playWrong, playCelebration, isSoundEnabled } from '../../utils/sound';
 import { launchDomConfetti } from '../../utils/ui';
 import CelebrationModal from '../../components/CelebrationModal';
-import { STRAW_COLORS, RAISE_TOPICS, createRandomLineup, createStrawPattern, pickNextRaiseItem } from './config';
+import { STRAW_COLORS, RAISE_TOPICS, createRandomLineup, createStrawPattern } from './config';
 import StrawTopBar from './StrawTopBar';
 import LineupStage from './LineupStage';
 import StrawPatternStage from './StrawPatternStage';
@@ -31,13 +31,15 @@ export default function StrawCodingActivity({ onBackToHome }) {
   const [wrongColorId, setWrongColorId] = useState(null);
   const wrongTimerRef = useRef(null);
 
-  // Mod 3: Pipet / Renk Kaldır
+  // Mod 3: Pipet / Renk Kaldır (tekrarsız sırayla ilerler)
   const [topicId, setTopicId] = useState(RAISE_TOPICS[0].id);
   const [sideColors, setSideColors] = useState(RAISE_TOPICS[0].defaultColors);
-  const [raiseItem, setRaiseItem] = useState(() => pickNextRaiseItem(RAISE_TOPICS[0]));
+  const [raiseIdx, setRaiseIdx] = useState(0);
   const [raiseRevealed, setRaiseRevealed] = useState(false);
 
   const activeTopic = RAISE_TOPICS.find((t) => t.id === topicId) || RAISE_TOPICS[0];
+  const raiseItem = activeTopic.items[raiseIdx % activeTopic.items.length];
+  const isLastRaiseQuestion = raiseIdx + 1 >= activeTopic.items.length;
 
   useEffect(() => () => {
     clearTimeout(wrongTimerRef.current);
@@ -119,27 +121,32 @@ export default function StrawCodingActivity({ onBackToHome }) {
   const handleSelectTopic = (nextId) => {
     playClick();
     const nextTopic = RAISE_TOPICS.find((t) => t.id === nextId) || RAISE_TOPICS[0];
-    setTopicId(nextTopic.id);
-    setSideColors(nextTopic.defaultColors);
-    setRaiseItem(pickNextRaiseItem(nextTopic));
-    setRaiseRevealed(false);
+    setTopicId(nextTopic.id); setSideColors(nextTopic.defaultColors);
+    setRaiseIdx(0); setRaiseRevealed(false);
+  };
+
+  const handleAdvanceRaise = () => {
+    if (!raiseRevealed) { setRaiseRevealed(true); playLockIn(); return; }
+    if (isLastRaiseQuestion) {
+      setCelebrating(true); playCelebration(); launchDomConfetti(STRAW_COLORS.map((c) => c.hex));
+      setRaiseIdx(0); setRaiseRevealed(false);
+    } else {
+      playClick(); setRaiseIdx((i) => i + 1); setRaiseRevealed(false);
+    }
   };
 
   const handleCycleSideColor = (sideIdx) => {
     playClick();
     const ids = STRAW_COLORS.map((c) => c.id);
-    const otherColor = sideColors[1 - sideIdx];
     const currPos = ids.indexOf(sideColors[sideIdx]);
     let nextColor = ids[(currPos + 1) % ids.length];
-    if (nextColor === otherColor) nextColor = ids[(currPos + 2) % ids.length];
+    if (nextColor === sideColors[1 - sideIdx]) nextColor = ids[(currPos + 2) % ids.length];
     setSideColors((prev) => (sideIdx === 0 ? [nextColor, prev[1]] : [prev[0], nextColor]));
   };
 
   const handleFinish = () => {
     if (isSpinning) return;
-    setCelebrating(true);
-    playCelebration();
-    launchDomConfetti(STRAW_COLORS.map((c) => c.hex));
+    setCelebrating(true); playCelebration(); launchDomConfetti(STRAW_COLORS.map((c) => c.hex));
   };
 
   return (
@@ -156,7 +163,7 @@ export default function StrawCodingActivity({ onBackToHome }) {
           playClick();
           if (mode === 'lineup') resetLineup(lineupCount, lineupStepMode);
           else if (mode === 'pattern') startNewPattern(patternRule);
-          else { setRaiseItem(pickNextRaiseItem(activeTopic, raiseItem.emoji)); setRaiseRevealed(false); }
+          else { setRaiseIdx(0); setRaiseRevealed(false); }
         }}
       />
 
@@ -179,6 +186,7 @@ export default function StrawCodingActivity({ onBackToHome }) {
         {mode === 'raise' && (
           <RaiseStage
             topic={activeTopic} sideColors={sideColors} currentItem={raiseItem}
+            questionIndex={raiseIdx} totalQuestions={activeTopic.items.length}
             revealed={raiseRevealed} visualStyle={visualStyle} onSelectTopic={handleSelectTopic}
             onCycleSideColor={handleCycleSideColor}
             onCheckSide={(sideId) => {
@@ -206,31 +214,19 @@ export default function StrawCodingActivity({ onBackToHome }) {
         )}
 
         {mode === 'pattern' && (
-          <button
-            type="button" onClick={() => { playClick(); startNewPattern(patternRule); }}
-            className={`action-btn ${!activeBlankSlot ? 'success pulse-attention' : 'primary'}`}
-          >
+          <button type="button" onClick={() => { playClick(); startNewPattern(patternRule); }} className={`action-btn ${!activeBlankSlot ? 'success pulse-attention' : 'primary'}`}>
             {!activeBlankSlot ? '➡️ YENİ ÖRÜNTÜ' : '🎲 FARKLI ÖRÜNTÜ'}
           </button>
         )}
 
         {mode === 'raise' && (
-          <button
-            type="button"
-            onClick={() => {
-              if (!raiseRevealed) { setRaiseRevealed(true); playLockIn(); }
-              else { playClick(); setRaiseItem(pickNextRaiseItem(activeTopic, raiseItem.emoji)); setRaiseRevealed(false); }
-            }}
-            className={`action-btn ${raiseRevealed ? 'success pulse-attention' : 'primary pulse-attention'}`}
-          >
-            {raiseRevealed ? '➡️ SIRADAKİ GÖRSEL' : '👁️ CEVABI GÖSTER'}
+          <button type="button" onClick={handleAdvanceRaise} className={`action-btn ${raiseRevealed ? 'success pulse-attention' : 'primary pulse-attention'}`}>
+            {raiseRevealed ? (isLastRaiseQuestion ? '🎉 KONUYU BİTİR' : '➡️ SIRADAKİ GÖRSEL') : '👁️ CEVABI GÖSTER'}
           </button>
         )}
 
         {!isSpinning && (
-          <button type="button" onClick={handleFinish} className="action-btn celebrate">
-            🏆 Bitir
-          </button>
+          <button type="button" onClick={handleFinish} className="action-btn celebrate">🏆 Bitir</button>
         )}
       </footer>
 

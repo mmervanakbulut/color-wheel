@@ -6,6 +6,8 @@ export default function RaiseStage({
   topic,
   sideColors,
   currentItem,
+  questionIndex,
+  totalQuestions,
   revealed,
   visualStyle,
   onSelectTopic,
@@ -91,10 +93,13 @@ export default function RaiseStage({
       {/* 3. Ortada Dev Görsel Kartı */}
       <div className="flex-1 flex flex-col items-center justify-center gap-3">
         <div
-          className={`w-56 h-52 sm:w-64 sm:h-56 rounded-3xl border-4 flex flex-col items-center justify-center gap-2 shadow-xl transition-all ${
+          className={`w-60 h-56 sm:w-72 sm:h-60 rounded-3xl border-4 flex flex-col items-center justify-center gap-2 shadow-xl transition-all relative ${
             revealed ? 'bg-emerald-50 border-emerald-500 scale-105' : 'bg-white border-slate-300'
           }`}
         >
+          <span className="absolute top-3 right-3 px-3 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-xs sm:text-sm font-black text-slate-700">
+            {questionIndex + 1} / {totalQuestions}
+          </span>
           <span className="text-7xl sm:text-8xl leading-none">{currentItem.emoji}</span>
           <span className="text-xl sm:text-2xl font-black text-slate-800">{currentItem.name}</span>
         </div>
