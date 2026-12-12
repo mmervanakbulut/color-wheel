@@ -61,8 +61,9 @@ Bu dosya, yapay zeka asistanlarının (Antigravity vb.) projede değişiklik yap
 | **Lego: Renk çarkı (Canvas) çizimi ve dönüş animasyonu** | `src/activities/lego-colors/engine/wheel.js` |
 | **Lego: Buton tıklamaları ve senkronizasyon** | `src/activities/lego-colors/engine/app.js` |
 | **Lego: Etkinliğe özel stiller** | `src/activities/lego-colors/styles/{layout,components}.css` |
-| **Renk & Pipet Kodlama (`straw-coding`) ana kabuğu ve üst bar** | `src/activities/straw-coding/{StrawCodingActivity,StrawTopBar}.jsx` |
-| **Renk & Pipet: 4 renk, 5×20 Kaldır sorusu, Pipet/Renk SVG & Sol-Sağ El ve sahneler** | `src/activities/straw-coding/{config.js,raiseTopics.js,StrawVisuals.jsx,LineupStage.jsx,StrawPatternStage.jsx,RaiseStage.jsx}` ve `strawCoding.css` |
+| **Renk & Pipet Sıralama (`straw-coding`) ana kabuğu ve üst bar** | `src/activities/straw-coding/{StrawCodingActivity,StrawTopBar}.jsx` |
+| **Renk & Pipet Sıralama: 4 renk, Pipet/Renk SVG, Sol-Sağ El ve masa sahnesi** | `src/activities/straw-coding/{config.js,StrawVisuals.jsx,LineupStage.jsx}` ve `strawCoding.css` |
+| **Kalem & Silgi Kaldır (`raise-decision`) ana kabuğu, 5×20 soru, SVG ve sahne** | `src/activities/raise-decision/{RaiseDecisionActivity,RaiseStage,RaiseVisuals,topics}.js*` ve `raiseDecision.css` |
 | **Rota ve Algoritma (`route-game`) ana kabuğu** | `src/activities/route-game/RouteGameActivity.jsx` |
 | **Rota: Temalar (Kedi/Arı/Robot/Uzay), 5×5 & 8×8 haritalar, BFS üretici** | `src/activities/route-game/config.js` |
 | **Rota: Üst bar, harita tahtası, D-Pad & kod sırası kontrolleri** | `src/activities/route-game/{RouteTopBar,RouteBoard,RouteControls}.jsx` ve `routeGame.css` |

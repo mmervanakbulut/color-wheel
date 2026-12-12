@@ -1,22 +1,73 @@
 import React from 'react';
-import { RAISE_TOPICS, COLOR_BY_ID } from './config';
-import { MaterialToken } from './StrawVisuals';
+import { RAISE_TOPICS, COLOR_BY_ID } from './topics';
+import { PencilSvg, EraserSvg, StrawOrColorBadge } from './RaiseVisuals';
 
 export default function RaiseStage({
   topic,
+  materialMode, // 'pencil-eraser' | 'straw' | 'color'
+  pencilOnLeft,
   sideColors,
   currentItem,
   questionIndex,
   totalQuestions,
   revealed,
-  visualStyle,
   onSelectTopic,
+  onSwapPencilEraser,
   onCycleSideColor,
   onCheckSide,
 }) {
   const correctSideIdx = topic.sides.findIndex((s) => s.id === currentItem.side);
-  const winningColor = COLOR_BY_ID[sideColors[correctSideIdx]] || COLOR_BY_ID.blue;
-  const itemWord = visualStyle === 'straw' ? 'Pipeti' : 'Rengi';
+  const isPencilMode = materialMode === 'pencil-eraser';
+
+  const getSideDisplay = (idx) => {
+    if (isPencilMode) {
+      const isPencil = (idx === 0 && pencilOnLeft) || (idx === 1 && !pencilOnLeft);
+      return isPencil
+        ? {
+            name: 'Kalemi',
+            badge: <PencilSvg />,
+            bg: '#FEF9C3',
+            border: '#EAB308',
+            dark: '#854D0E',
+            bannerBg: '#EAB308',
+            bannerText: '#0F172A',
+            actionText: '🙋 Kalemi Kaldır!',
+            winText: '✏️ Kalemi Kaldıranlar Kazandı!',
+          }
+        : {
+            name: 'Silgiyi',
+            badge: <EraserSvg />,
+            bg: '#FFE4E6',
+            border: '#F43F5E',
+            dark: '#9F1239',
+            bannerBg: '#F43F5E',
+            bannerText: '#FFFFFF',
+            actionText: '🙋 Silgiyi Kaldır!',
+            winText: '🧼 Silgiyi Kaldıranlar Kazandı!',
+          };
+    }
+
+    const colorObj = COLOR_BY_ID[sideColors[idx]] || COLOR_BY_ID.blue;
+    const itemWord = materialMode === 'straw' ? 'Pipeti' : 'Rengi';
+    return {
+      name: `${colorObj.name} ${itemWord}`,
+      badge: <StrawOrColorBadge colorId={colorObj.id} mode={materialMode} />,
+      bg: colorObj.light,
+      border: colorObj.hex,
+      dark: colorObj.dark,
+      bannerBg: colorObj.hex,
+      bannerText: colorObj.text,
+      actionText: `🙋 ${colorObj.name} ${itemWord} Kaldır!`,
+      winText: `${colorObj.name} ${itemWord} Kaldıranlar Kazandı!`,
+    };
+  };
+
+  const winningDisplay = getSideDisplay(correctSideIdx >= 0 ? correctSideIdx : 0);
+  const promptObject = isPencilMode
+    ? 'kalemini veya silgisini'
+    : materialMode === 'straw'
+    ? 'doğru pipeti'
+    : 'doğru rengi';
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-between gap-3">
@@ -38,10 +89,10 @@ export default function RaiseStage({
         ))}
       </div>
 
-      {/* 2. İkili Karar Kural Kartları (Sol Seçenek vs Sağ Seçenek) */}
+      {/* 2. İkili Karar Kural Kartları */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl">
         {topic.sides.map((side, idx) => {
-          const colorObj = COLOR_BY_ID[sideColors[idx]] || COLOR_BY_ID.blue;
+          const disp = getSideDisplay(idx);
           const isWinner = revealed && side.id === currentItem.side;
           const isDimmed = revealed && side.id !== currentItem.side;
 
@@ -51,25 +102,22 @@ export default function RaiseStage({
               onClick={() => onCheckSide(side.id)}
               className={`rounded-3xl border-4 p-4 flex items-center justify-between gap-4 cursor-pointer transition-all shadow-md ${
                 isWinner
-                  ? 'straw-winner-glow ring-4 ring-emerald-400'
+                  ? 'raise-winner-glow ring-4 ring-emerald-400'
                   : isDimmed
                   ? 'opacity-45 scale-95'
                   : 'hover:-translate-y-0.5'
               }`}
-              style={{
-                backgroundColor: colorObj.light,
-                borderColor: colorObj.hex,
-              }}
+              style={{ backgroundColor: disp.bg, borderColor: disp.border }}
             >
               <div className="flex items-center gap-3.5">
-                <MaterialToken colorId={colorObj.id} visualStyle={visualStyle} size="sm" showLabel={false} />
+                {disp.badge}
                 <div className="flex flex-col">
                   <span className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
                     <span>{side.icon}</span>
                     <span>{side.label}</span>
                   </span>
-                  <span className="text-sm sm:text-base font-extrabold" style={{ color: colorObj.dark }}>
-                    🙋 {colorObj.name} {itemWord} Kaldır!
+                  <span className="text-sm sm:text-base font-extrabold" style={{ color: disp.dark }}>
+                    {disp.actionText}
                   </span>
                 </div>
               </div>
@@ -78,12 +126,13 @@ export default function RaiseStage({
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onCycleSideColor(idx);
+                  if (isPencilMode) onSwapPencilEraser();
+                  else onCycleSideColor(idx);
                 }}
-                title="Bu kuralın rengini değiştir"
+                title={isPencilMode ? 'Kalem ve Silginin yerini değiştir' : 'Bu kuralın rengini değiştir'}
                 className="px-2.5 py-1.5 rounded-xl bg-white/90 border border-slate-300 text-xs font-black text-slate-700 hover:bg-white shrink-0 cursor-pointer"
               >
-                🎨 Renk
+                {isPencilMode ? '⇄ Değiştir' : '🎨 Renk'}
               </button>
             </div>
           );
@@ -108,13 +157,13 @@ export default function RaiseStage({
           className="px-5 py-2 rounded-2xl font-black text-base sm:text-xl text-center shadow-xs transition-all"
           style={
             revealed
-              ? { backgroundColor: winningColor.hex, color: winningColor.text }
+              ? { backgroundColor: winningDisplay.bannerBg, color: winningDisplay.bannerText }
               : { backgroundColor: '#F1F5F9', color: '#475569' }
           }
         >
           {revealed
-            ? `✅ Doğru Cevap: ${winningColor.name} ${itemWord} Kaldıranlar Kazandı!`
-            : `🤔 Tüm sınıf elindeki doğru ${itemWord.toLowerCase()} havaya kaldırsın!`}
+            ? `✅ Doğru Cevap: ${winningDisplay.winText}`
+            : `🤔 Tüm sınıf elindeki ${promptObject} havaya kaldırsın!`}
         </div>
       </div>
     </div>

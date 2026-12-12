@@ -1,11 +1,7 @@
 /**
  * @file src/activities/straw-coding/config.js
- * @description Anasınıfı Renk & Pipet Kodlama etkinliği sabitleri, 4 temel renk, sıralama ve örüntü üreticileri.
+ * @description Anasınıfı Renk & Pipet Sıralama etkinliği için 4 temel renk ve masa sıralama üreticisi.
  */
-
-import { RAISE_TOPICS } from './raiseTopics';
-
-export { RAISE_TOPICS };
 
 export const STRAW_COLORS = [
   { id: 'red', name: 'Kırmızı', hex: '#EF4444', stripe: '#FCA5A5', dark: '#B91C1C', light: '#FEE2E2', text: '#FFFFFF' },
@@ -28,37 +24,4 @@ export function createRandomLineup(count = 4) {
     result.push(pick);
   }
   return result;
-}
-
-const PATTERN_TEMPLATES = {
-  ab: [
-    { name: 'AB - AB', seq: [0, 1, 0, 1, 0], blankFrom: 4 },
-    { name: 'AB - AB', seq: [0, 1, 0, 1, 0, 1], blankFrom: 4 },
-  ],
-  aabb: [
-    { name: 'AA - BB', seq: [0, 0, 1, 1, 0], blankFrom: 4 },
-    { name: 'AA - BB', seq: [0, 0, 1, 1, 0, 0], blankFrom: 4 },
-  ],
-  abc: [
-    { name: 'ABC - ABC', seq: [0, 1, 2, 0, 1, 2], blankFrom: 5 },
-    { name: 'ABC - ABC', seq: [0, 1, 2, 0, 1, 2], blankFrom: 4 },
-  ],
-};
-
-export function createStrawPattern(ruleType = 'ab') {
-  const list = PATTERN_TEMPLATES[ruleType] || PATTERN_TEMPLATES.ab;
-  const tpl = list[Math.floor(Math.random() * list.length)];
-  const palette = [...STRAW_COLORS].sort(() => Math.random() - 0.5).map((c) => c.id);
-
-  const items = tpl.seq.map((colorIdx, idx) => ({
-    index: idx,
-    expected: palette[colorIdx],
-    isHidden: idx >= tpl.blankFrom,
-  }));
-
-  return {
-    id: `straw-pat-${Date.now()}-${Math.random()}`,
-    ruleName: tpl.name,
-    items,
-  };
 }

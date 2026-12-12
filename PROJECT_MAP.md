@@ -20,19 +20,20 @@
 
 ### `src/data/activities.js`
 - **`ACTIVITIES`**: Ana ekranda gösterilen uygulamaların listesi (`{ id, title, subtitle, icon, accentBg, cardBg, borderColor, component }`).
-  - Mevcut Etkinlikler (Basitten Karmaşığa Sıralı — 12 Etkinlik):
+  - Mevcut Etkinlikler (Basitten Karmaşığa Sıralı — 13 Etkinlik):
     1. `lego-colors` (`LegoColorsActivity`) — Parmak Lego • Kule • Eşleştirme
-    2. `straw-coding` (`StrawCodingActivity`) — Sol–Sağ Sıralama • Örüntü • Kaldır/Karar Ver
-    3. `emotion-dice` (`EmotionDiceActivity`) — 3D Zar • Çark • İfade Taklidi
-    4. `directions-world` (`DirectionsWorldActivity`) — Sağ • Sol • Yukarı • Aşağı • Çark
-    5. `train-pattern` (`TrainPatternActivity`) — Kolay & Usta • Şekil, Meyve, Hayvan
-    6. `step-sequence` (`StepSequenceActivity`) — Önce Hangisi? • 3 ve 4 Adımlı Algoritma
-    7. `if-then-coding` (`IfThenCodingActivity`) — Kuralı Oku • Karar Ver • 2 ve 3 Koşullu
-    8. `pixel-coding` (`PixelCodingActivity`) — Desen Kopyala • Kodla Boya • 4×4 & 5×5
-    9. `symbol-cipher` (`SymbolCipherActivity`) — Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli
-    10. `route-game` (`RouteGameActivity`) — Tek Adım • 💎 Elmaslı Algoritma • 5×5 & 8×8
-    11. `loop-coding` (`LoopCodingActivity`) — 5×5 & 6×6 Harita • Döngü Gruplama
-    12. `debug-coding` (`DebugCodingActivity`) — Bozuk Kodu Bul • Eksik veya Yanlış Adımı Düzelt
+    2. `straw-coding` (`StrawCodingActivity`) — Sol–Sağ Masada Sırala • Çarklı • Pipet & Renk
+    3. `raise-decision` (`RaiseDecisionActivity`) — Kalem–Silgi • Pipet • İkili Karar Oyunu
+    4. `emotion-dice` (`EmotionDiceActivity`) — 3D Zar • Çark • İfade Taklidi
+    5. `directions-world` (`DirectionsWorldActivity`) — Sağ • Sol • Yukarı • Aşağı • Çark
+    6. `train-pattern` (`TrainPatternActivity`) — Kolay & Usta • Şekil, Meyve, Hayvan
+    7. `step-sequence` (`StepSequenceActivity`) — Önce Hangisi? • 3 ve 4 Adımlı Algoritma
+    8. `if-then-coding` (`IfThenCodingActivity`) — Kuralı Oku • Karar Ver • 2 ve 3 Koşullu
+    9. `pixel-coding` (`PixelCodingActivity`) — Desen Kopyala • Kodla Boya • 4×4 & 5×5
+    10. `symbol-cipher` (`SymbolCipherActivity`) — Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli
+    11. `route-game` (`RouteGameActivity`) — Tek Adım • 💎 Elmaslı Algoritma • 5×5 & 8×8
+    12. `loop-coding` (`LoopCodingActivity`) — 5×5 & 6×6 Harita • Döngü Gruplama
+    13. `debug-coding` (`DebugCodingActivity`) — Bozuk Kodu Bul • Eksik veya Yanlış Adımı Düzelt
 
 ### `src/components/HomeGrid.jsx`
 - **`HomeGrid({ onSelectActivity })`**: Uygulamaları büyük ikon ve isimleriyle GridView olarak gösterir; sağ üstte `⛶ Tam Ekran` (`toggleFullscreen`) butonu bulunur.
@@ -154,12 +155,19 @@ Tek Sorumluluk (SRP) ve maksimum 250 satır kuralına uygun olarak 5 modüle ayr
 
 ---
 
-## 14. Etkinlik 12: Renk & Pipet Kodlama (`src/activities/straw-coding/`)
+## 14. Etkinlik 12: Renk & Pipet Sıralama (`src/activities/straw-coding/`)
 
-- **`config.js`** & **`raiseTopics.js`**: `STRAW_COLORS` (`red`, `green`, `blue`, `yellow`), `RAISE_TOPICS` (5 anasınıfı ikili karar konusu × 20 tekrarsız soru = 100 görsel), `createRandomLineup`, `createStrawPattern`.
+- **`config.js`**: `STRAW_COLORS` (`red`, `green`, `blue`, `yellow`) ve `createRandomLineup`.
 - **`StrawVisuals.jsx`**: `MaterialToken` (`🥤 Pipet` dikey çizgili SVG veya `🎨 Renk` sade kart) ve `HandGuide` (`SOL EL` / `SAĞ EL` yön kılavuzları).
-- **`StrawTopBar.jsx`**: Modlar (`✋ Masada Sırala | 🔁 Örüntü | 🙋 Kaldır`), görünüm seçici (`🥤 Pipet | 🎨 Renk`), adet (`3..6`) ve örüntü kuralı seçimi.
-- **`LineupStage.jsx`**: Sol El ➔ Sağ El masa sıralama sahnesi (`⚡ Anında` veya `🎡 Çarklı Sıra`).
-- **`StrawPatternStage.jsx`**: Sol El ➔ Sağ El örüntü tamamlama (`AB-AB`, `AA-BB`, `ABC`) sahnesi.
-- **`RaiseStage.jsx`**: İkili kural kartları (renkleri özelleştirilebilir), dev görsel kartı ve cevap açma.
-- **`StrawCodingActivity.jsx`** & **`strawCoding.css`**: 3 modun yönetimi, çark animasyonu ve kutlama modalı.
+- **`StrawTopBar.jsx`**: Görünüm seçici (`🥤 Pipet | 🎨 Renk`), adet (`3..6`) ve `⚡ Anında Sıra | 🎡 Çarklı Sıra` geçişi.
+- **`LineupStage.jsx`**: Sol El ➔ Sağ El masa sıralama sahnesi ve 4 dilimli iç-grup dönen mini çark.
+- **`StrawCodingActivity.jsx`** & **`strawCoding.css`**: Sıralama yönetimi, çark animasyonu ve kutlama modalı.
+
+---
+
+## 15. Etkinlik 13: Kalem & Silgi Kaldır (`src/activities/raise-decision/`)
+
+- **`topics.js`**: `RAISE_COLORS` ve `RAISE_TOPICS` (5 anasınıfı ikili karar konusu × 20 tekrarsız sıralı soru = 100 görsel).
+- **`RaiseVisuals.jsx`**: `PencilSvg` (kalem), `EraserSvg` (çift renkli okul silgisi) ve `StrawOrColorBadge` (pipet/renk kartı).
+- **`RaiseStage.jsx`**: Konu seçici, ikili kural kartları (`⇄ Değiştir` veya `🎨 Renk`), `1 / 20` sayaçlı dev görsel kartı ve cevap açma.
+- **`RaiseDecisionActivity.jsx`** & **`raiseDecision.css`**: Materyal seçici (`✏️ Kalem–Silgi | 🥤 Pipet | 🎨 Renk`), tekrarsız sıralı soru akışı ve kutlama modalı.

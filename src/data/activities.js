@@ -2,6 +2,7 @@ import { lazy } from 'react';
 
 const LegoColorsActivity = lazy(() => import('../activities/lego-colors/LegoColorsActivity'));
 const StrawCodingActivity = lazy(() => import('../activities/straw-coding/StrawCodingActivity'));
+const RaiseDecisionActivity = lazy(() => import('../activities/raise-decision/RaiseDecisionActivity'));
 const EmotionDiceActivity = lazy(() => import('../activities/emotion-dice/EmotionDiceActivity'));
 const DirectionsWorldActivity = lazy(() => import('../activities/directions-world/DirectionsWorldActivity'));
 const TrainPatternActivity = lazy(() => import('../activities/train-pattern/TrainPatternActivity'));
@@ -31,13 +32,23 @@ export const ACTIVITIES = [
   },
   {
     id: 'straw-coding',
-    title: 'Renk & Pipet Kodlama',
-    subtitle: 'Sol–Sağ Sıralama • Örüntü • Kaldır/Karar Ver',
+    title: 'Renk & Pipet Sıralama',
+    subtitle: 'Sol–Sağ Masada Sırala • Çarklı • Pipet & Renk',
     icon: '🥤',
     accentBg: 'from-red-500 via-yellow-400 to-emerald-500',
     cardBg: 'bg-gradient-to-br from-rose-50 via-white to-emerald-50',
     borderColor: 'border-rose-300 hover:border-emerald-500',
     component: StrawCodingActivity,
+  },
+  {
+    id: 'raise-decision',
+    title: 'Kalem & Silgi Kaldır',
+    subtitle: 'Kalem–Silgi • Pipet • İkili Karar Oyunu',
+    icon: '✏️',
+    accentBg: 'from-amber-400 via-rose-400 to-sky-500',
+    cardBg: 'bg-gradient-to-br from-amber-50 via-white to-rose-50',
+    borderColor: 'border-amber-300 hover:border-rose-500',
+    component: RaiseDecisionActivity,
   },
   {
     id: 'emotion-dice',

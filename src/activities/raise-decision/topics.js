@@ -1,8 +1,16 @@
 /**
- * @file src/activities/straw-coding/raiseTopics.js
- * @description Anasınıfı "Kaldır" ikili karar oyunu için 5 konu × 20 soru (toplam 100 tekrarsız görsel).
- * Her konu içindeki sıralama, çocukların ezberlemeden düşünmesi için dengeli ve karışık dizilmiştir.
+ * @file src/activities/raise-decision/topics.js
+ * @description Kalem-Silgi / Pipet Kaldır oyunu için 5 konu × 20 tekrarsız soru (100 görsel) ve 4 temel renk.
  */
+
+export const RAISE_COLORS = [
+  { id: 'red', name: 'Kırmızı', hex: '#EF4444', stripe: '#FCA5A5', dark: '#B91C1C', light: '#FEE2E2', text: '#FFFFFF' },
+  { id: 'green', name: 'Yeşil', hex: '#22C55E', stripe: '#86EFAC', dark: '#15803D', light: '#DCFCE7', text: '#FFFFFF' },
+  { id: 'blue', name: 'Mavi', hex: '#3B82F6', stripe: '#93C5FD', dark: '#1D4ED8', light: '#DBEAFE', text: '#FFFFFF' },
+  { id: 'yellow', name: 'Sarı', hex: '#FACC15', stripe: '#FEF08A', dark: '#CA8A04', light: '#FEF9C3', text: '#0F172A' },
+];
+
+export const COLOR_BY_ID = Object.fromEntries(RAISE_COLORS.map((c) => [c.id, c]));
 
 export const RAISE_TOPICS = [
   {

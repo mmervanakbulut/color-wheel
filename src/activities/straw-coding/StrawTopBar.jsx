@@ -2,26 +2,16 @@ import React from 'react';
 import { playClick, toggleSoundEnabled } from '../../utils/sound';
 import { toggleFullscreen } from '../../utils/ui';
 
-const STRAW_MODES = [
-  { id: 'lineup', label: '✋ Masada Sırala' },
-  { id: 'pattern', label: '🔁 Örüntü' },
-  { id: 'raise', label: '🙋 Kaldır' },
-];
-
 export default function StrawTopBar({
-  mode,
   visualStyle,
   lineupCount,
   lineupStepMode,
-  patternRule,
   soundOn,
   isSpinning,
   onBackToHome,
-  onChangeMode,
   onChangeVisualStyle,
   onChangeLineupCount,
   onToggleLineupStepMode,
-  onChangePatternRule,
   onToggleSound,
   onReset,
 }) {
@@ -39,26 +29,6 @@ export default function StrawTopBar({
           🏠 <span>Etkinlikler</span>
         </button>
 
-        <div className="segmented-control" role="group" aria-label="Etkinlik Modu">
-          {STRAW_MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className={`seg-btn ${mode === m.id ? 'active' : ''}`}
-              onClick={() => {
-                if (isSpinning) return;
-                playClick();
-                onChangeMode(m.id);
-              }}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="toolbar-group">
-        {/* Materyal Görünümü: Pipet veya Sade Renk Kartı */}
         <div className="segmented-control" role="group" aria-label="Görünüm Stili">
           <button
             type="button"
@@ -83,61 +53,38 @@ export default function StrawTopBar({
             🎨 Renk
           </button>
         </div>
+      </div>
 
-        {mode === 'lineup' && (
-          <>
-            <div className="segmented-control" role="group" aria-label="Adet">
-              {[3, 4, 5, 6].map((cnt) => (
-                <button
-                  key={cnt}
-                  type="button"
-                  className={`seg-btn ${lineupCount === cnt ? 'active' : ''}`}
-                  onClick={() => {
-                    if (isSpinning) return;
-                    playClick();
-                    onChangeLineupCount(cnt);
-                  }}
-                >
-                  {cnt}’li
-                </button>
-              ))}
-            </div>
+      <div className="toolbar-group">
+        <div className="segmented-control" role="group" aria-label="Adet">
+          {[3, 4, 5, 6].map((cnt) => (
             <button
+              key={cnt}
               type="button"
+              className={`seg-btn ${lineupCount === cnt ? 'active' : ''}`}
               onClick={() => {
                 if (isSpinning) return;
                 playClick();
-                onToggleLineupStepMode();
+                onChangeLineupCount(cnt);
               }}
-              className={`icon-pill-btn ${lineupStepMode ? 'is-active' : ''}`}
-              title="Çarkla sırayla ekle veya tümünü tek tıkla göster"
             >
-              {lineupStepMode ? '🎡 Çarklı Sıra' : '⚡ Anında Sıra'}
+              {cnt}’li
             </button>
-          </>
-        )}
+          ))}
+        </div>
 
-        {mode === 'pattern' && (
-          <div className="segmented-control" role="group" aria-label="Örüntü Kuralı">
-            {[
-              { id: 'ab', label: 'AB-AB' },
-              { id: 'aabb', label: 'AA-BB' },
-              { id: 'abc', label: 'ABC' },
-            ].map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                className={`seg-btn ${patternRule === r.id ? 'active' : ''}`}
-                onClick={() => {
-                  playClick();
-                  onChangePatternRule(r.id);
-                }}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            if (isSpinning) return;
+            playClick();
+            onToggleLineupStepMode();
+          }}
+          className={`icon-pill-btn ${lineupStepMode ? 'is-active' : ''}`}
+          title="Çarkla sırayla ekle veya tümünü tek tıkla göster"
+        >
+          {lineupStepMode ? '🎡 Çarklı Sıra' : '⚡ Anında Sıra'}
+        </button>
       </div>
 
       <div className="toolbar-group">
