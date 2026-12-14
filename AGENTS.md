@@ -80,6 +80,11 @@ Bu dosya, yapay zeka asistanlarının (Antigravity vb.) projede değişiklik yap
 | **Eğer–İse Koşul Oyunu (`if-then-coding`) ana kabuğu, kurallar ve sahne** | `src/activities/if-then-coding/{IfThenCodingActivity,IfThenStage,config}.js*` |
 | **Döngü Atölyesi (`loop-coding`) ana kabuğu, harita tahtası ve döngü kontrolleri** | `src/activities/loop-coding/{LoopCodingActivity,LoopBoard,LoopControls,config}.js*` ve `loopCoding.css` |
 | **Hata Ayıklama (`debug-coding`) ana kabuğu, harita tahtası ve yönerge düzeltici** | `src/activities/debug-coding/{DebugCodingActivity,DebugBoard,DebugControls,config}.js*` ve `debugCoding.css` |
+| **BİLSEM: Farklı Olanı Bul (`bilsem-odd-one`) — 1.–2. Sınıf** | `src/activities/bilsem-odd-one/{BilsemOddOneActivity,OddCardSvg,config}.js*` |
+| **BİLSEM: Görsel Matrisler (`bilsem-matrix`) — 2×2 & 3×3** | `src/activities/bilsem-matrix/{BilsemMatrixActivity,MatrixCellSvg,config}.js*` |
+| **BİLSEM: Döndürme & Ayna Simetrisi (`bilsem-rotation`)** | `src/activities/bilsem-rotation/{BilsemRotationActivity,RotationGridSvg,config}.js*` |
+| **BİLSEM: Uzamsal Düşünme (`bilsem-spatial`) — 3D Küp & Üstten Bakış** | `src/activities/bilsem-spatial/{BilsemSpatialActivity,IsoBlocksSvg,config}.js*` |
+| **BİLSEM: Karmaşık Örüntü (`bilsem-complex-pattern`) — 3. Sınıf** | `src/activities/bilsem-complex-pattern/{BilsemComplexPatternActivity,ComplexTileSvg,config}.js*` |
 
 ---
 

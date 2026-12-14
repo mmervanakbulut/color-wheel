@@ -20,20 +20,14 @@
 
 ### `src/data/activities.js`
 - **`ACTIVITIES`**: Ana ekranda gösterilen uygulamaların listesi (`{ id, title, subtitle, icon, accentBg, cardBg, borderColor, component }`).
-  - Mevcut Etkinlikler (Basitten Karmaşığa Sıralı — 13 Etkinlik):
-    1. `lego-colors` (`LegoColorsActivity`) — Parmak Lego • Kule • Eşleştirme
-    2. `straw-coding` (`StrawCodingActivity`) — Sol–Sağ Masada Sırala • Çarklı • Pipet & Renk
-    3. `raise-decision` (`RaiseDecisionActivity`) — Kalem–Silgi • Pipet • İkili Karar Oyunu
-    4. `emotion-dice` (`EmotionDiceActivity`) — 3D Zar • Çark • İfade Taklidi
-    5. `directions-world` (`DirectionsWorldActivity`) — Sağ • Sol • Yukarı • Aşağı • Çark
-    6. `train-pattern` (`TrainPatternActivity`) — Kolay & Usta • Şekil, Meyve, Hayvan
-    7. `step-sequence` (`StepSequenceActivity`) — Önce Hangisi? • 3 ve 4 Adımlı Algoritma
-    8. `if-then-coding` (`IfThenCodingActivity`) — Kuralı Oku • Karar Ver • 2 ve 3 Koşullu
-    9. `pixel-coding` (`PixelCodingActivity`) — Desen Kopyala • Kodla Boya • 4×4 & 5×5
-    10. `symbol-cipher` (`SymbolCipherActivity`) — Anahtara Bak • Şifreyi Çöz • 3 & 4 Haneli
-    11. `route-game` (`RouteGameActivity`) — Tek Adım • 💎 Elmaslı Algoritma • 5×5 & 8×8
-    12. `loop-coding` (`LoopCodingActivity`) — 5×5 & 6×6 Harita • Döngü Gruplama
-    13. `debug-coding` (`DebugCodingActivity`) — Bozuk Kodu Bul • Eksik veya Yanlış Adımı Düzelt
+  - Mevcut Etkinlikler (Kategorize ve Basitten Karmaşığa — 18 Etkinlik):
+    - **Anasınıfı & Kodlama (13):** `lego-colors`, `straw-coding`, `raise-decision`, `emotion-dice`, `directions-world`, `train-pattern`, `step-sequence`, `if-then-coding`, `pixel-coding`, `symbol-cipher`, `route-game`, `loop-coding`, `debug-coding`.
+    - **🧠 BİLSEM Hazırlık Bölümü (5 — 1. ➔ 3. Sınıf):**
+      1. `bilsem-odd-one` (`BilsemOddOneActivity`) — 1.–2. Sınıf: Şekil, Detay, Döndürme & Ayna Farkı
+      2. `bilsem-matrix` (`BilsemMatrixActivity`) — 2.–3. Sınıf: 2×2 Şekil İlişkisi & 3×3 Raven Matrisi
+      3. `bilsem-rotation` (`BilsemRotationActivity`) — 2.–3. Sınıf: 90°/180° Döndürme & Ayna Yansıması
+      4. `bilsem-spatial` (`BilsemSpatialActivity`) — 2.–3. Sınıf: 3D Küp Sayma & Kuş Bakışı Üstten Görünüm
+      5. `bilsem-complex-pattern` (`BilsemComplexPatternActivity`) — 3. Sınıf: Çok Kurallı Akıl Yürütme Örüntüsü
 
 ### `src/components/HomeGrid.jsx`
 - **`HomeGrid({ onSelectActivity })`**: Uygulamaları büyük ikon ve isimleriyle GridView olarak gösterir; sağ üstte `⛶ Tam Ekran` (`toggleFullscreen`) butonu bulunur.
@@ -171,3 +165,14 @@ Tek Sorumluluk (SRP) ve maksimum 250 satır kuralına uygun olarak 5 modüle ayr
 - **`RaiseVisuals.jsx`**: `PencilSvg` (kalem), `EraserSvg` (çift renkli okul silgisi) ve `StrawOrColorBadge` (pipet/renk kartı).
 - **`RaiseStage.jsx`**: Konu seçici, ikili kural kartları (`⇄ Değiştir` veya `🎨 Renk`), `1 / 20` sayaçlı dev görsel kartı ve cevap açma.
 - **`RaiseDecisionActivity.jsx`** & **`raiseDecision.css`**: Materyal seçici (`✏️ Kalem–Silgi | 🥤 Pipet | 🎨 Renk`), tekrarsız sıralı soru akışı ve kutlama modalı.
+
+---
+
+## 16. 🧠 BİLSEM Hazırlık Modülleri (`src/activities/bilsem-*`)
+
+Ana ekrandaki **`🧠 BİLSEM`** sekmesine veya klasör kartına tıklandığında 1. sınıftan 3. sınıfa doğru listelenen 5 bağımsız modül:
+- **`bilsem-odd-one/`**: `config.js`, `OddCardSvg.jsx`, `BilsemOddOneActivity.jsx` — 1. sınıf şekil/dolgu/nokta/renk farkı + 2.–3. sınıf döndürme & ayna tersi farkı.
+- **`bilsem-matrix/`**: `config.js`, `MatrixCellSvg.jsx`, `BilsemMatrixActivity.jsx` — `2×2` Şekil İlişkisi ve `3×3` Raven Matrisi + `💡 Kural İpucu`.
+- **`bilsem-rotation/`**: `config.js`, `RotationGridSvg.jsx`, `BilsemRotationActivity.jsx` — `90°/180°` döndürme ve dikey/yatay ayna simetrisi (doğru cevapta canlı CSS dönüş/yansıma kanıtlı).
+- **`bilsem-spatial/`**: `config.js`, `IsoBlocksSvg.jsx`, `BilsemSpatialActivity.jsx` — İzometrik 3D küp sayma ve Kuş Bakışı (üstten görünüm) `2×2` / `3×3`.
+- **`bilsem-complex-pattern/`**: `config.js`, `ComplexTileSvg.jsx`, `BilsemComplexPatternActivity.jsx` — Aynı anda dönme + renk + sayı/konum değişen 3. sınıf çok kurallı örüntüler.

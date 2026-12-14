@@ -50,6 +50,12 @@ Akıllı tahta ve sınıf içi kullanım için tasarlanmış, **GridView (Izgara
   2. **5×5 & 6×6 Haritalar ve 🎲 Sürpriz Harita:** Birden fazla döngü grubunu arka arkaya dizerek (`🔁 4× [ ➡️ ]` ➔ `🔁 3× [ ⬇️ ]`) veya merdiven gruplarıyla karakteri hedefe ulaştırma.
 - **🐞 11. Etkinlik — Hata Ayıklama (`debug-coding`):**
   1. **Eksik (`❓`), Yanlış veya Fazla Adımı Düzeltme:** Karakterin hedefe ulaşması için önceden yazılmış yönergeyi **`▶️ YÖNERGEYİ DENE`** ile test etme; hatalı adıma (`🐞`) dokunup doğru yönle değiştirme, eksik **`❓`** boşluğunu doldurma, **`➕ Adım Ekle`** veya **`🗑️ Seçiliyi Sil`** ile bozuk kodu onarma.
+- **🧠 BİLSEM Hazırlık Bölümü (`1.–3. Sınıf` — Ana Ekranda `🧠 BİLSEM` Kartı & Sekmesi):**
+  1. **🔍 Farklı Olanı Bul (`1.–2. Sınıf`):** Şekil/dolgu/nokta/renk farkı ve döndürme–ayna tersi farkı.
+  2. **🧩 Görsel Matrisler (`2.–3. Sınıf`):** `2×2` Şekil İlişkisi ve `3×3` Raven Matrisi (`💡 Kural İpucu` destekli).
+  3. **🔄 Döndürme & Simetri (`2.–3. Sınıf`):** `90°/180°` döndürme ve dikey/yatay ayna yansıması (canlı animasyon kanıtlı).
+  4. **🧊 Uzamsal Düşünme (`2.–3. Sınıf`):** İzometrik **3D Küp Sayma** (gizli alt küpler dahil) ve **Kuş Bakışı Üstten Görünüm**.
+  5. **🧬 Karmaşık Örüntü (`3. Sınıf`):** Dönme, köşe hareketi, renk ve nokta sayısının aynı anda değiştiği çok kurallı akıl yürütme dizileri.
 
 ---
 

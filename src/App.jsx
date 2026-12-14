@@ -7,6 +7,11 @@ export default function App() {
     const hash = window.location.hash.replace('#', '').trim();
     return ACTIVITIES.some((a) => a.id === hash) ? hash : null;
   });
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const hash = window.location.hash.replace('#', '').trim();
+    const matched = ACTIVITIES.find((a) => a.id === hash);
+    return matched?.category === 'bilsem' ? 'bilsem' : 'all';
+  });
 
   useEffect(() => {
     const onHashChange = () => {
@@ -46,6 +51,11 @@ export default function App() {
     );
   }
 
-  return <HomeGrid onSelectActivity={handleSelectActivity} />;
+  return (
+    <HomeGrid
+      activeCategory={activeCategory}
+      onChangeCategory={setActiveCategory}
+      onSelectActivity={handleSelectActivity}
+    />
+  );
 }
-
