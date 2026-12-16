@@ -173,6 +173,6 @@ Tek Sorumluluk (SRP) ve maksimum 250 satır kuralına uygun olarak 5 modüle ayr
 Ana ekrandaki **`🧠 BİLSEM`** sekmesine veya klasör kartına tıklandığında 1. sınıftan 3. sınıfa doğru listelenen 5 bağımsız modül:
 - **`bilsem-odd-one/`**: `config.js`, `OddCardSvg.jsx`, `BilsemOddOneActivity.jsx` — 1. sınıf şekil/dolgu/nokta/renk farkı + 2.–3. sınıf döndürme & ayna tersi farkı.
 - **`bilsem-matrix/`**: `config.js`, `MatrixCellSvg.jsx`, `BilsemMatrixActivity.jsx` — `2×2` Şekil İlişkisi ve `3×3` Raven Matrisi + `💡 Kural İpucu`.
-- **`bilsem-rotation/`**: `config.js`, `RotationGridSvg.jsx`, `BilsemRotationActivity.jsx` — `90°/180°` döndürme ve dikey/yatay ayna simetrisi (doğru cevapta canlı CSS dönüş/yansıma kanıtlı).
+- **`bilsem-rotation/`**: `config.js`, `RotationGridSvg.jsx`, `BilsemRotationActivity.jsx` — `90°/180°` döndürme ve dikey/yatay ayna simetrisi (öğretmen anlatımı için manuel `↺ Sola 90°`, `↻ Sağa 90°`, `🔄 Sıfırla` ve `🪞 Yansıt` gösterim tuşlarıyla).
 - **`bilsem-spatial/`**: `config.js`, `IsoBlocksSvg.jsx`, `BilsemSpatialActivity.jsx` — İzometrik 3D küp sayma ve Kuş Bakışı (üstten görünüm) `2×2` / `3×3`.
 - **`bilsem-complex-pattern/`**: `config.js`, `ComplexTileSvg.jsx`, `BilsemComplexPatternActivity.jsx` — Aynı anda dönme + renk + sayı/konum değişen 3. sınıf çok kurallı örüntüler.

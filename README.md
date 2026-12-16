@@ -53,7 +53,7 @@ Akıllı tahta ve sınıf içi kullanım için tasarlanmış, **GridView (Izgara
 - **🧠 BİLSEM Hazırlık Bölümü (`1.–3. Sınıf` — Ana Ekranda `🧠 BİLSEM` Kartı & Sekmesi):**
   1. **🔍 Farklı Olanı Bul (`1.–2. Sınıf`):** Şekil/dolgu/nokta/renk farkı ve döndürme–ayna tersi farkı.
   2. **🧩 Görsel Matrisler (`2.–3. Sınıf`):** `2×2` Şekil İlişkisi ve `3×3` Raven Matrisi (`💡 Kural İpucu` destekli).
-  3. **🔄 Döndürme & Simetri (`2.–3. Sınıf`):** `90°/180°` döndürme ve dikey/yatay ayna yansıması (canlı animasyon kanıtlı).
+  3. **🔄 Döndürme & Simetri (`2.–3. Sınıf`):** `90°/180°` döndürme ve dikey/yatay ayna yansıması (sınıf anlatımı için canlı **`↺ Sola 90°`**, **`↻ Sağa 90°`**, **`🔄 Sıfırla`** ve **`🪞 Yansıt`** tuşlarıyla).
   4. **🧊 Uzamsal Düşünme (`2.–3. Sınıf`):** İzometrik **3D Küp Sayma** (gizli alt küpler dahil) ve **Kuş Bakışı Üstten Görünüm**.
   5. **🧬 Karmaşık Örüntü (`3. Sınıf`):** Dönme, köşe hareketi, renk ve nokta sayısının aynı anda değiştiği çok kurallı akıl yürütme dizileri.
 
