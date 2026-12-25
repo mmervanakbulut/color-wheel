@@ -30,7 +30,7 @@
       5. `bilsem-complex-pattern` (`BilsemComplexPatternActivity`) — 3. Sınıf: Çok Kurallı Akıl Yürütme Örüntüsü
 
 ### `src/components/HomeGrid.jsx`
-- **`HomeGrid({ onSelectActivity })`**: Uygulamaları büyük ikon ve isimleriyle GridView olarak gösterir; sağ üstte `⛶ Tam Ekran` (`toggleFullscreen`) butonu bulunur.
+- **`HomeGrid({ activeCategory, onChangeCategory, onSelectActivity })`**: Uygulamaları kategori sekmeleriyle (`Tümü | Anasınıfı | Kodlama | BİLSEM`) GridView olarak listeler; sağ üstte `⌨️ Klavye Atölyesi ↗` (`https://atolye-typing.netlify.app/`) dış erişim butonu ve `⛶ Tam Ekran` (`toggleFullscreen`) butonu bulunur.
 
 ### `src/components/CelebrationModal.jsx`
 - **`CelebrationModal({ stars, heroIcon, targetIcon, message, nextLabel, onNext, onSurprise })`**: Etkinlik tamamlandığında yıldızlı kutlama modalını gösterir.
