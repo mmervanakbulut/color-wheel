@@ -24,10 +24,10 @@
 }
 
 .route-board-frame.is-instant-mode .route-grid {
-  width: min(65vh, 88vw);
-  height: min(65vh, 88vw);
-  max-width: 660px;
-  max-height: 660px;
+  width: min(58vh, 88vw);
+  height: min(58vh, 88vw);
+  max-width: 600px;
+  max-height: 600px;
 }
 
 .route-cell.is-adjacent {

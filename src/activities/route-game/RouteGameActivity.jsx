@@ -201,7 +201,7 @@ export default function RouteGameActivity({ onBackToHome }) {
         onSurprise={handleSurprise} soundOn={soundOn} onSoundChange={setSoundOn}
       />
 
-      <main className={`flex-1 min-h-0 flex ${gameMode === 'queue' ? 'flex-col lg:flex-row' : 'flex-col'} items-center justify-center relative gap-4 px-2`}>
+      <main className={`flex-1 min-h-0 flex ${gameMode === 'queue' ? 'flex-col lg:flex-row' : 'flex-col'} items-center justify-center relative gap-4 px-2 py-1`}>
         {warningText && (
           <div className="absolute top-2 z-30 px-5 py-2.5 rounded-2xl bg-red-600 text-white font-black text-base shadow-lg border-2 border-red-200 animate-bounce">
             {warningText}

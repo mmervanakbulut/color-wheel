@@ -67,7 +67,7 @@ Tek Sorumluluk (SRP) ve maksimum 250 satır kuralına uygun olarak 5 modüle ayr
 - **`config.js`**: `ROUTE_THEMES` (`cat`, `bee`, `robot`, `space`), `DIRECTION_VECTORS`, `LEVELS_5X5` ve `LEVELS_8X8` (`💎` elmaslı haritalar), `parseGrid`, `findShortestPathLength`, `createVerifiedRandomLevel(size, withGems)`.
 - **`RouteTopBar.jsx`**: Mod (`👆 Tek Adım` — ilk basışta hareket eden elmassız/listesiz mod | `💎 Elmaslı Algoritma` — sağ panelde rota listeli mod + `💎 Elmas: Açık/Kapalı`), harita boyutu (`5×5` | `8×8`), karakter teması ve görev gezinme.
 - **`RouteBoard.jsx`**: `5×5` veya `8×8` harita ızgarası, karakter/hedef/elmas (`💎` ➔ `✨`)/engel hücreleri ve Tek Adım modunda komşu hücreye dokunarak anında ilerleme.
-- **`RouteControls.jsx`**: Tek Adım modunda sade alt yön tuşları; Algoritma modunda sağ tarafta dikey Rota ve Kodlama Paneli (`💎` elmas sayacı, numaralı hareket listesi olan `📋 Rota Alanı`, 3D yön butonları ve `▶️ BAŞLAT`).
+- **`RouteControls.jsx`**: Her iki modda haritanın sağında konumlanan klavye düzeninde (Ters T: üstte `⬆️`, altta `⬅️ ⬇️ ➡️`) 3D yön pedi; Algoritma modunda ek olarak `💎` elmas sayacı, numaralı hareket listesi (`📋 Rota Alanı`) ve `▶️ BAŞLAT`.
 - **`RouteGameActivity.jsx`**: Rota kuyruğu yürütme motoru, elmas toplama kontrolü, BFS onaylı sürpriz haritalar ve yıldızlı kutlama modalı.
 - **`routeGame.css`**: İki sütunlu harita ızgarası, elmas yüzme animasyonu ve 3D yön butonları.
 
